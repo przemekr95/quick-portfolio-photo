@@ -1,0 +1,114 @@
+{
+  "author": {
+    "name": "Jan Kowalski",
+    "tagline": "Fotograf & Wizualista",
+    "bio": "Jestem fotografem z pasją do uchwycenia ulotnych chwil. Od ponad dziesięciu lat dokumentuję piękno codzienności — od portretów po pejzaże. Moja praca to dialog między światłem a cieniem, między tym, co widoczne, a tym, co ukryte.",
+    "location": "Warszawa, Polska",
+    "email": "jan@kowalski.photo",
+    "phone": "+48 600 123 456",
+    "instagram": "@jan.kowalski.photo"
+  },
+  "navigation": [
+    { "label": "Start", "path": "/" },
+    { "label": "O mnie", "path": "/about" },
+    { "label": "Portfolio", "path": "/portfolio" },
+    { "label": "Kontakt", "path": "/contact" }
+  ],
+  "hero": {
+    "greeting": "Witaj, jestem",
+    "cta": "Zobacz portfolio"
+  },
+  "about": {
+    "heading": "O mnie",
+    "description": "Fotografuję od 2013 roku. Specjalizuję się w fotografii portretowej, krajobrazowej oraz dokumentalnej. Każde zlecenie traktuję jako nową historię do opowiedzenia — z dbałością o detal, kompozycję i emocje. Wierzę, że najlepsze zdjęcia powstają wtedy, gdy fotograf i fotografowany są w pełnym kontakcie.",
+    "skills": [
+      { "name": "Fotografia portretowa", "level": 95 },
+      { "name": "Fotografia krajobrazowa", "level": 88 },
+      { "name": "Post-processing", "level": 90 },
+      { "name": "Fotografia ślubna", "level": 82 },
+      { "name": "Fotografia produktowa", "level": 75 }
+    ],
+    "technologies": [
+      "Adobe Lightroom",
+      "Adobe Photoshop",
+      "Capture One",
+      "DaVinci Resolve",
+      "Sony A7 IV",
+      "Canon EOS R5"
+    ]
+  },
+  "portfolio": {
+    "heading": "Portfolio",
+    "description": "Wybrane prace z ostatnich lat. Kliknij zdjęcie, aby zobaczyć je w pełnym rozmiarze.",
+    "items": [
+      {
+        "id": "photo-01",
+        "src": "/images/photo-01.svg",
+        "alt": "Portret kobiety w miękkim świetle",
+        "title": "Miękkie światło",
+        "description": "Portret studyjny wykonany przy naturalnym świetle okiennym. Minimalistyczna kompozycja podkreśla rysy twarzy.",
+        "category": "Portret"
+      },
+      {
+        "id": "photo-02",
+        "src": "/images/photo-02.svg",
+        "alt": "Górski krajobraz o świcie",
+        "title": "Świt w Tatrach",
+        "description": "Tatry o świcie — moment, kiedy pierwsze promienie słońca przecinają mgłę w dolinie.",
+        "category": "Krajobraz"
+      },
+      {
+        "id": "photo-03",
+        "src": "/images/photo-03.svg",
+        "alt": "Ulica nocną porą",
+        "title": "Nocna ulica",
+        "description": "Mokry bruk odbijający światła neonów. Warszawa o trzeciej w nocy.",
+        "category": "Urbanistyka"
+      },
+      {
+        "id": "photo-04",
+        "src": "/images/photo-04.svg",
+        "alt": "Ślubna sesja plenerowa",
+        "title": "Razem",
+        "description": "Sesja ślubna w plenerze. Wieczorne złote światło i naturalne emocje.",
+        "category": "Ślubna"
+      },
+      {
+        "id": "photo-05",
+        "src": "/images/photo-05.svg",
+        "alt": "Las we mgle",
+        "title": "Mglisty las",
+        "description": "Poranny las pokryty mgłą. Cisza i tajemnica zamknięte w jednym kadrze.",
+        "category": "Krajobraz"
+      },
+      {
+        "id": "photo-06",
+        "src": "/images/photo-06.svg",
+        "alt": "Portret mężczyzny w kontrze",
+        "title": "Kontrast",
+        "description": "Silna kontra podkreśla sylwetkę. Minimalistyczny portret w czerni i bieli.",
+        "category": "Portret"
+      },
+      {
+        "id": "photo-07",
+        "src": "/images/photo-07.svg",
+        "alt": "Morze o zachodzie słońca",
+        "title": "Złota godzina",
+        "description": "Bałtyk podczas golden hour. Spokój wody kontrastuje z intensywnością nieba.",
+        "category": "Krajobraz"
+      },
+      {
+        "id": "photo-08",
+        "src": "/images/photo-08.svg",
+        "alt": "Stara kamienica",
+        "title": "Architektura pamięci",
+        "description": "Zabytkowa kamienica na Starym Mieście. Faktura czasu na murach.",
+        "category": "Architektura"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Kontakt",
+    "description": "Chętnie porozmawiam o Twoim projekcie. Napisz lub zadzwoń — odpowiem w ciągu 24 godzin."
+  }
+}

@@ -1,0 +1,61 @@
+@use 'variables' as v;
+@use 'reset';
+
+:root {
+  --color-bg-primary:    #{v.$color-bg-primary};
+  --color-bg-secondary:  #{v.$color-bg-secondary};
+  --color-bg-card:       #{v.$color-bg-card};
+  --color-text-primary:  #{v.$color-text-primary};
+  --color-text-secondary:#{v.$color-text-secondary};
+  --color-accent:        #{v.$color-accent};
+  --header-height:       #{v.$header-height};
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: v.$font-sans;
+  font-size: v.$font-size-base;
+  font-weight: v.$font-weight-regular;
+  line-height: v.$line-height-normal;
+  background-color: v.$color-bg-primary;
+  color: v.$color-text-secondary;
+  min-height: 100dvh;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+::selection {
+  background-color: v.$color-accent;
+  color: v.$color-bg-primary;
+}
+
+:focus-visible {
+  outline: 2px solid v.$color-accent;
+  outline-offset: 3px;
+  border-radius: v.$radius-sm;
+}
+
+// ─── Scrollbar ─────────────────────────────────────────────
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: v.$color-bg-primary;
+}
+
+::-webkit-scrollbar-thumb {
+  background: v.$color-text-muted;
+  border-radius: v.$radius-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: v.$color-text-secondary;
+}

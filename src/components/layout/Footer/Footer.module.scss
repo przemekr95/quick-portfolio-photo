@@ -1,0 +1,27 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.footer {
+  border-top: 1px solid v.$color-border;
+  padding-block: v.$space-8;
+  margin-top: auto;
+
+  &__inner {
+    @include m.container;
+    @include m.flex-between;
+    flex-wrap: wrap;
+    gap: v.$space-4;
+  }
+
+  &__copy {
+    font-size: v.$font-size-sm;
+    color: v.$color-text-muted;
+  }
+
+  &__tagline {
+    font-size: v.$font-size-sm;
+    color: v.$color-text-muted;
+    font-family: v.$font-serif;
+    font-style: italic;
+  }
+}

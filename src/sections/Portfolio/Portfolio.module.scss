@@ -1,0 +1,110 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.portfolio {
+  padding-block: v.$space-32;
+  background-color: v.$color-bg-secondary;
+
+  &__inner {
+    @include m.container;
+  }
+
+  &__header {
+    margin-bottom: v.$space-16;
+  }
+
+  &__heading {
+    @include m.section-heading;
+  }
+
+  &__line {
+    margin-top: v.$space-4;
+    margin-bottom: v.$space-6;
+    width: 48px;
+    height: 2px;
+    background-color: v.$color-accent;
+  }
+
+  &__description {
+    font-size: v.$font-size-base;
+    color: v.$color-text-secondary;
+    max-width: 480px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-3;
+
+    @include m.respond-to(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include m.respond-to(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    // Masonry-style: first item larger
+    li:first-child {
+      @include m.respond-to(sm) {
+        grid-column: span 2;
+      }
+
+      @include m.respond-to(lg) {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+    }
+  }
+
+  &__item {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: v.$radius-md;
+    background-color: v.$color-bg-card;
+    cursor: zoom-in;
+
+    &:first-child {
+      @include m.respond-to(lg) {
+        aspect-ratio: unset;
+      }
+    }
+
+    &:hover .portfolio__overlay {
+      opacity: 1;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: v.$space-1;
+    padding: v.$space-5;
+    opacity: 0;
+    transition: opacity v.$transition-base;
+  }
+
+  &__category {
+    font-size: v.$font-size-xs;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: v.$color-accent;
+  }
+
+  &__title {
+    font-family: v.$font-serif;
+    font-size: v.$font-size-md;
+    color: v.$color-text-primary;
+    line-height: v.$line-height-tight;
+  }
+}

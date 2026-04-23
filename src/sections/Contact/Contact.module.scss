@@ -1,0 +1,75 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.contact {
+  padding-block: v.$space-32;
+
+  &__inner {
+    @include m.container;
+    max-width: 720px;
+  }
+
+  &__header {
+    margin-bottom: v.$space-16;
+  }
+
+  &__heading {
+    @include m.section-heading;
+  }
+
+  &__line {
+    margin-top: v.$space-4;
+    margin-bottom: v.$space-6;
+    width: 48px;
+    height: 2px;
+    background-color: v.$color-accent;
+  }
+
+  &__description {
+    font-size: v.$font-size-md;
+    color: v.$color-text-secondary;
+    line-height: v.$line-height-loose;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__item {
+    display: flex;
+    align-items: baseline;
+    gap: v.$space-6;
+    padding-block: v.$space-5;
+    border-bottom: 1px solid v.$color-border;
+
+    &:first-child {
+      border-top: 1px solid v.$color-border;
+    }
+  }
+
+  &__label {
+    font-size: v.$font-size-xs;
+    font-weight: v.$font-weight-medium;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: v.$color-text-muted;
+    min-width: 80px;
+  }
+
+  &__value {
+    font-size: v.$font-size-md;
+    color: v.$color-text-primary;
+    transition: color v.$transition-fast;
+
+    a:hover & {
+      color: v.$color-accent;
+    }
+
+    &[href] {
+      &:hover {
+        color: v.$color-accent;
+      }
+    }
+  }
+}
