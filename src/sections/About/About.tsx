@@ -6,7 +6,7 @@ import styles from './About.module.scss'
 
 interface AboutProps {
   about: AboutSection
-  photo?: Photo
+  photo: Photo | null
 }
 
 export default function About({ about, photo }: AboutProps) {

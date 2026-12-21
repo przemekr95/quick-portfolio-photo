@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
+import logo from '@/assets/logo.png'
 import type { NavItem } from '@/types'
 import styles from './Header.module.scss'
 
@@ -11,7 +12,7 @@ export default function Header({ authorName, navigation }: HeaderProps) {
   return (
     <header className={styles.header}>
       <Link to="/" className={styles.header__logo}>
-        {authorName}
+        <img src={logo} alt={authorName} width={296} height={123} />
       </Link>
       <nav className={styles.header__nav} aria-label="Główna nawigacja">
         {navigation.map(({ label, path }) => (

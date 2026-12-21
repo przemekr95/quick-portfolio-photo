@@ -1,6 +1,7 @@
 export interface Author {
   name: string
   tagline: string
+  /** Puste pola kontaktowe nie są pokazywane na stronie. */
   location: string
   email: string
   phone: string
@@ -20,8 +21,6 @@ export interface RecordGroup {
 
 export interface AboutSection {
   heading: string
-  /** Slug zdjęcia, np. `my-beloved-enemy` */
-  photo: string
   bio: string[]
   achievements: RecordGroup
   exhibitions: RecordGroup
@@ -29,7 +28,8 @@ export interface AboutSection {
 
 export interface Photo {
   slug: string
-  title: string
+  /** Bez tytułu zdjęcie nie ma podpisu. */
+  title?: string
   alt: string
   width: number
   height: number

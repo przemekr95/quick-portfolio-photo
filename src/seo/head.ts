@@ -1,4 +1,4 @@
-import { content, photos } from '@/content'
+import { content, photos, portrait } from '@/content'
 import type { PageMeta } from '@/types'
 
 const { site, author, pages, about } = content
@@ -12,14 +12,24 @@ export function findPage(path: string): PageMeta {
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-const person = { '@type': 'Person', name: author.name, jobTitle: author.tagline, url: site.url }
+const person = {
+  '@type': 'Person',
+  name: author.name,
+  jobTitle: author.tagline,
+  url: site.url,
+  sameAs: [`https://www.instagram.com/${author.instagram.replace('@', '')}/`],
+}
 
 function contactData(page: PageMeta) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     url: `${site.url}${page.path}`,
-    mainEntity: { ...person, email: author.email, telephone: author.phone },
+    mainEntity: {
+      ...person,
+      email: author.email || undefined,
+      telephone: author.phone || undefined,
+    },
   }
 }
 
@@ -28,7 +38,7 @@ function profileData(page: PageMeta) {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     url: `${site.url}${page.path}`,
-    mainEntity: { ...person, description: about.bio[0] },
+    mainEntity: { ...person, description: about.bio.slice(0, 2).join(' ') },
   }
 }
 
@@ -43,7 +53,7 @@ function galleryData() {
         url: `${site.url}/`,
         image: photos.map((photo) => ({
           '@type': 'ImageObject',
-          name: photo.title,
+          name: photo.title ?? photo.alt,
           description: photo.alt,
           contentUrl: `${site.url}/photos/${photo.slug}-${photo.widths[photo.widths.length - 1]}.webp`,
           creator: { '@type': 'Person', name: author.name },
@@ -78,8 +88,9 @@ export function renderHead(page: PageMeta): string {
     `<meta property="og:url" content="${url}" />`,
     '<meta name="twitter:card" content="summary_large_image" />'
   )
-  if (photos.length > 0) {
-    tags.push(`<meta property="og:image" content="${site.url}/photos/${photos[0].slug}-og.jpg" />`)
+  const cover = page.path === '/o-mnie/' ? portrait : photos[0]
+  if (cover) {
+    tags.push(`<meta property="og:image" content="${site.url}/photos/${cover.slug}-og.jpg" />`)
   }
   const data = structuredData[page.path]?.(page)
   if (data) {

@@ -13,6 +13,8 @@
   overflow: hidden;
   cursor: grab;
   user-select: none;
+  // Opisy alt przed wczytaniem zdjęć — bez pobierania drugiego fontu
+  font-family: v.$font-serif;
   // Przeciąganie obsługuje skrypt, powiększanie dwoma palcami zostaje w przeglądarce
   touch-action: pinch-zoom;
 
@@ -44,6 +46,23 @@
 
     @include m.respond-to(lg) {
       width: 32vw;
+    }
+  }
+
+  // Do czasu wczytania pierwszego ekranu (data-ready) reszta zdjęć się nie pobiera
+  @media (scripting: enabled) {
+    &:not([data-ready]) &__column:nth-child(n + 3) {
+      display: none;
+
+      @include m.respond-to(sm) {
+        display: block;
+      }
+    }
+
+    &:not([data-ready]) &__photo:nth-child(n + 6) {
+      @media (max-width: #{v.$bp-sm}), (orientation: landscape) {
+        display: none;
+      }
     }
   }
 

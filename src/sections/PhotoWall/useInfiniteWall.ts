@@ -46,7 +46,20 @@ export function useInfiniteWall(ref: RefObject<HTMLElement | null>) {
       if (settled) lastFrame = 0
     }
 
+    const render = () => {
+      layout.measure()
+      layout.apply(current.x, current.y, !reducedMotion.matches)
+    }
+
+    // Odsłania zdjęcia spoza pierwszego ekranu: po wczytaniu strony lub przy pierwszym ruchu
+    const showAll = () => {
+      if (wall.dataset.ready !== undefined) return
+      wall.dataset.ready = ''
+      render()
+    }
+
     const move = (dx: number, dy: number) => {
+      showAll()
       target.x += dx
       target.y += dy
       if (!frame) frame = requestAnimationFrame(tick)
@@ -94,14 +107,13 @@ export function useInfiniteWall(ref: RefObject<HTMLElement | null>) {
       move(...step)
     }
 
-    const resizeObserver = new ResizeObserver(() => {
-      layout.measure()
-      layout.apply(current.x, current.y, !reducedMotion.matches)
-    })
+    const resizeObserver = new ResizeObserver(render)
     resizeObserver.observe(wall)
 
     const events = new AbortController()
     const { signal } = events
+    if (document.readyState === 'complete') showAll()
+    else window.addEventListener('load', showAll, { once: true, signal })
     wall.addEventListener('wheel', onWheel, { passive: false, signal })
     wall.addEventListener('pointerdown', onPointerDown, { signal })
     wall.addEventListener('pointermove', onPointerMove, { signal })

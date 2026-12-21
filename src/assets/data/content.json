@@ -1,15 +1,15 @@
 {
   "site": {
-    "url": "https://example.com",
-    "name": "Jan Kowalski"
+    "url": "https://foto.przemekrura.pl",
+    "name": "Przemek Rura"
   },
   "author": {
-    "name": "Jan Kowalski",
-    "tagline": "Fotograf & Wizualista",
-    "location": "Warszawa, Polska",
-    "email": "jan@kowalski.photo",
-    "phone": "+48 600 123 456",
-    "instagram": "@jan.kowalski.photo"
+    "name": "Przemek Rura",
+    "tagline": "Fotograf",
+    "location": "",
+    "email": "foto@przemekrura.pl",
+    "phone": "+48 665 195 871",
+    "instagram": "@przemek_rura"
   },
   "navigation": [
     {
@@ -28,28 +28,28 @@
   "pages": [
     {
       "path": "/",
-      "title": "Jan Kowalski — fotografia czarno-biała",
-      "description": "Jan Kowalski: czarno-biała fotografia dokumentalna, uliczna i portretowa. Zobacz wybrane zdjęcia."
+      "title": "Przemek Rura — fotografia reportażowa",
+      "description": "Przemek Rura, fotograf z Tarnowa. Fotografia reportażowa: ludzie, miasto i codzienność. Zobacz wybrane zdjęcia."
     },
     {
       "path": "/o-mnie/",
-      "title": "O mnie — Jan Kowalski, fotograf",
-      "description": "Jan Kowalski, fotograf: notka biograficzna, osiągnięcia i wystawy."
+      "title": "O mnie — Przemek Rura, fotograf",
+      "description": "Przemek Rura, fotograf urodzony w Tarnowie, członek Tarnowskiego Towarzystwa Fotograficznego, NFIAP. Biogram, osiągnięcia i wystawy."
     },
     {
       "path": "/kontakt/",
-      "title": "Kontakt — Jan Kowalski, fotograf",
-      "description": "Skontaktuj się w sprawie zdjęć lub współpracy. Jan Kowalski, fotograf, Warszawa, Polska."
+      "title": "Kontakt — Przemek Rura, fotograf",
+      "description": "Skontaktuj się w sprawie zdjęć, wystaw lub współpracy. Przemek Rura, fotograf."
     },
     {
       "path": "/404/",
-      "title": "Nie znaleziono strony — Jan Kowalski",
+      "title": "Nie znaleziono strony — Przemek Rura",
       "description": "Ta strona nie istnieje.",
       "noindex": true
     }
   ],
   "home": {
-    "heading": "Jan Kowalski — fotografia czarno-biała",
+    "heading": "Przemek Rura — fotografia reportażowa",
     "wallLabel": "Galeria zdjęć. Przesuwaj, przeciągając, przewijając lub strzałkami.",
     "photos": [
       {
@@ -58,19 +58,24 @@
         "alt": "Mężczyzna z parasolem idzie brukowaną ulicą obok zrujnowanej ceglanej ściany"
       },
       {
+        "file": "Held in remembrance.jpg",
+        "title": "Held in remembrance",
+        "alt": "Mężczyzna w biało-czerwonym szaliku unosi dwie płonące race, za nim Pałac Kultury i Nauki w Warszawie"
+      },
+      {
         "file": "Her story.jpg",
         "title": "Her story",
         "alt": "Nagie plecy z blizną wzdłuż kręgosłupa, dłoń obejmuje bok"
       },
       {
-        "file": "The history of the city.jpg",
-        "title": "The history of the city",
-        "alt": "Statek przy nabrzeżu i łodzie na rzece, w tle zabudowa portowego miasta pod ciężkimi chmurami"
+        "file": "City at night.jpg",
+        "title": "City at night",
+        "alt": "Nocna stacja kolejowa zimą, ośnieżone tory i perony oświetlone lampami"
       },
       {
-        "file": "Generate opportunities.jpg",
-        "title": "Generate opportunities",
-        "alt": "Piłkarz wykonuje rzut rożny, widok z trybun ponad głowami kibiców"
+        "file": "Against the Cold.jpg",
+        "title": "Against the Cold",
+        "alt": "Mężczyzna w kąpielówkach wchodzi zimą do jeziora wśród kaczek i ośnieżonych skał"
       },
       {
         "file": "Behind bars.jpg",
@@ -78,9 +83,34 @@
         "alt": "Puste ozdobne ramy na ścianie widziane przez pionowe pręty balustrady"
       },
       {
+        "file": "Overwhelmed art.jpg",
+        "title": "Overwhelmed art",
+        "alt": "Chłopak w bluzie z kapturem siedzi z telefonem w galerii, tyłem do wielkiego obrazu"
+      },
+      {
+        "file": "2-slider.jpg",
+        "slug": "dlon-z-hantlem",
+        "alt": "Dłoń unosząca hantel, na ścianie rozmyte cienie"
+      },
+      {
+        "file": "Colors at the Gate.jpg",
+        "title": "Colors at the Gate",
+        "alt": "Dwaj gwardziści szwajcarscy w kolorowych mundurach przy bramie w Watykanie"
+      },
+      {
         "file": "Silent spectator.jpg",
         "title": "Silent spectator",
         "alt": "Ksiądz unosi monstrancję przed tłumem, z balkonu kamienicy przygląda się samotna postać"
+      },
+      {
+        "file": "Where the sea remembers.jpg",
+        "title": "Where the sea remembers",
+        "alt": "Stary drewniany falochron wchodzący w morze pod zachmurzonym niebem"
+      },
+      {
+        "file": "Twilight.jpg",
+        "title": "Twilight",
+        "alt": "Kamienista ścieżka w ciemnym, gęstym lesie"
       },
       {
         "file": "My beloved enemy.jpg",
@@ -88,9 +118,39 @@
         "alt": "Kobieta w ciemnym wnętrzu patrzy na swoje odbicie w lustrze pod lampami"
       },
       {
+        "file": "Red and white.jpg",
+        "title": "Red and white",
+        "alt": "Czerwone owoce na gałęziach pokrytych śniegiem"
+      },
+      {
+        "file": "4-portfolio.jpg",
+        "slug": "zawody-judo",
+        "alt": "Rzut podczas walki judo, z boku przygląda się sędzia w garniturze"
+      },
+      {
+        "file": "The history of the city.jpg",
+        "title": "The history of the city",
+        "alt": "Statek przy nabrzeżu i łodzie na rzece, w tle zabudowa portowego miasta pod ciężkimi chmurami"
+      },
+      {
+        "file": "The music and him.jpg",
+        "title": "The music and him",
+        "alt": "Pianista widziany przez wnętrze otwartego fortepianu, w tle niebieskie światło sceny"
+      },
+      {
         "file": "In pursuit of losses.jpg",
         "title": "In pursuit of losses",
         "alt": "Ludzie na szerokiej plaży, jedna osoba przeszukuje piasek wykrywaczem metalu"
+      },
+      {
+        "file": "Emptiness.jpg",
+        "title": "Emptiness",
+        "alt": "Kobieta w niebieskiej kurtce przechodzi obok pustej kamienicy z zasłoniętymi oknami"
+      },
+      {
+        "file": "Safe island.jpg",
+        "title": "Safe island",
+        "alt": "Mewy na skrawku lodu pośrodku spokojnej wody"
       },
       {
         "file": "Unbreakable.jpg",
@@ -98,36 +158,133 @@
         "alt": "Kobieta odwrócona plecami trzyma dłonie splecione na głowie"
       },
       {
+        "file": "Pure joy.jpg",
+        "title": "Pure joy",
+        "alt": "Dwaj piłkarze w białych strojach cieszą się przed trybuną pełną kibiców"
+      },
+      {
+        "file": "1-slider.jpg",
+        "slug": "stoper",
+        "alt": "Mechaniczny stoper na czarnym tle"
+      },
+      {
+        "file": "The magic of lights.jpg",
+        "title": "The magic of lights",
+        "alt": "Gdański Żuraw nocą, światła nabrzeża odbijają się w Motławie"
+      },
+      {
         "file": "In search of lost time.jpg",
         "title": "In search of lost time",
         "alt": "Zwiedzający przy podświetlonym stole w sali muzeum, za nimi duża mapa"
+      },
+      {
+        "file": "Independence March.jpg",
+        "title": "Independence March",
+        "alt": "Ludzie z biało-czerwonymi flagami idą ulicą przed Pałacem Kultury i Nauki w Warszawie"
+      },
+      {
+        "file": "Two plus one.jpg",
+        "title": "Two plus one",
+        "alt": "Dwie antyczne rzeźby na tle ciepło oświetlonej ściany i ich cienie"
+      },
+      {
+        "file": "3-slider.jpg",
+        "slug": "pompki",
+        "alt": "Mężczyzna bez koszulki podczas pompek na pięściach"
+      },
+      {
+        "file": "5-portfolio.jpg",
+        "slug": "ulica-przed-jubilerem",
+        "alt": "Starszy mężczyzna w różowej koszuli stoi przed witryną jubilera, obok mijają go przechodnie"
+      },
+      {
+        "file": "Show me the way.jpg",
+        "title": "Show me the way",
+        "alt": "Biało-czerwony znak szlaku na pniu drzewa w ciemnym lesie"
+      },
+      {
+        "file": "Generate opportunities.jpg",
+        "title": "Generate opportunities",
+        "alt": "Piłkarz wykonuje rzut rożny, widok z trybun ponad głowami kibiców"
+      },
+      {
+        "file": "Cold harmony.jpg",
+        "title": "Cold harmony",
+        "alt": "Kaczki na jeziorze podczas śnieżycy, w tle ośnieżony skalisty brzeg"
+      },
+      {
+        "file": "In the spotlight.jpg",
+        "title": "In the spotlight",
+        "alt": "Pianista przy fortepianie w kręgu światła na ciemnej scenie"
+      },
+      {
+        "file": "6-portfolio.jpg",
+        "slug": "malarze-na-drabinach",
+        "alt": "Trzech malarzy w białych ubraniach pracuje na drabinach przy fasadzie budynku"
+      },
+      {
+        "file": "The art of contrast.jpg",
+        "title": "The art of contrast",
+        "alt": "Złocona i malowana rzeźba Madonny z Dzieciątkiem, między nimi czarno-biały portret na sztaludze"
+      },
+      {
+        "file": "Fading red.jpg",
+        "title": "Fading red",
+        "alt": "Kwiczoł siedzi wśród gałęzi z ciemnoczerwonymi owocami"
       }
     ]
   },
   "about": {
     "heading": "O mnie",
-    "photo": "my-beloved-enemy",
+    "portrait": {
+      "file": "PR-1 3.jpg",
+      "slug": "przemek-rura",
+      "title": "Przemek Rura",
+      "alt": "Przemek Rura w czarnym golfie, z aparatem fotograficznym w dłoni",
+      "crop": {
+        "left": 260,
+        "top": 0,
+        "width": 1550,
+        "height": 2000
+      }
+    },
     "bio": [
-      "Jestem fotografem z pasją do uchwycenia ulotnych chwil. Od ponad dziesięciu lat dokumentuję piękno codzienności — od portretów po pejzaże. Moja praca to dialog między światłem a cieniem, między tym, co widoczne, a tym, co ukryte.",
-      "Fotografuję od 2013 roku. Specjalizuję się w fotografii portretowej, krajobrazowej oraz dokumentalnej. Każde zlecenie traktuję jako nową historię do opowiedzenia — z dbałością o detal, kompozycję i emocje. Wierzę, że najlepsze zdjęcia powstają wtedy, gdy fotograf i fotografowany są w pełnym kontakcie."
+      "Fotograf urodzony w 1995 roku w Tarnowie, członek Tarnowskiego Towarzystwa Fotograficznego.",
+      "Autor fotografii akceptowanych w międzynarodowych salonach fotograficznych pod patronatem FIAP, wyróżniony tytułem NFIAP. Swoje prace prezentował na wielu wystawach zbiorowych.",
+      "Pasjonuje się fotografią reportażową, w której kieruje się dewizą Roberta Capy: „Jeśli twoje zdjęcia nie są wystarczająco dobre, nie jesteś wystarczająco blisko”. Jego prace cechują wrażliwość, emocje i głęboka potrzeba uchwycenia autentycznego ludzkiego doświadczenia."
     ],
     "achievements": {
       "heading": "Osiągnięcia",
       "items": [
         {
-          "year": "20XX",
-          "title": "Nazwa nagrody lub wyróżnienia",
-          "details": "Konkurs, kategoria lub organizator"
+          "year": "2026",
+          "title": "Tytuł NFIAP",
+          "details": "Międzynarodowa Federacja Sztuki Fotograficznej (FIAP)"
         },
         {
-          "year": "20XX",
-          "title": "Nazwa nagrody lub wyróżnienia",
-          "details": "Konkurs, kategoria lub organizator"
+          "year": "2026",
+          "title": "III miejsce za cykl „Namaszczeni, by namaszczać”",
+          "details": "40. Międzynarodowy Katolicki Festiwal Filmów i Multimediów „Niepokalana”"
         },
         {
-          "year": "20XX",
-          "title": "Nazwa nagrody lub wyróżnienia",
-          "details": "Konkurs, kategoria lub organizator"
+          "year": "2026",
+          "title": "III miejsce w II Ogólnopolskiej FotoJeździe TTF",
+          "details": "Tarnowskie Towarzystwo Fotograficzne"
+        },
+        {
+          "year": "2025",
+          "title": "III miejsce za cykl „Światło Wiary: Blask w Ciemności”",
+          "details": "39. Międzynarodowy Katolicki Festiwal Filmów i Multimediów „Niepokalana”"
+        },
+        {
+          "year": "2014",
+          "title": "Złoty medal FOTOmaratonu TTF",
+          "details": "Tarnowskie Towarzystwo Fotograficzne"
+        },
+        {
+          "year": "2013",
+          "title": "Brązowy medal FOTOmaratonu TTF",
+          "details": "Tarnowskie Towarzystwo Fotograficzne"
         }
       ]
     },
@@ -135,26 +292,51 @@
       "heading": "Wystawy",
       "items": [
         {
-          "year": "20XX",
-          "title": "Tytuł wystawy",
-          "details": "Indywidualna lub zbiorowa, galeria, miasto"
+          "year": "2026",
+          "title": "Zgodnie z prawdą",
+          "details": "Wystawa zbiorowa"
         },
         {
-          "year": "20XX",
-          "title": "Tytuł wystawy",
-          "details": "Indywidualna lub zbiorowa, galeria, miasto"
+          "year": "2022",
+          "title": "90 lat Tarnowskiego Towarzystwa Fotograficznego",
+          "details": "Wystawa zbiorowa"
         },
         {
-          "year": "20XX",
-          "title": "Tytuł wystawy",
-          "details": "Indywidualna lub zbiorowa, galeria, miasto"
+          "year": "2017",
+          "title": "85 lat tarnowskiej fotografii",
+          "details": "Wystawa zbiorowa"
+        },
+        {
+          "year": "2015",
+          "title": "5cm za aparatem",
+          "details": "Wystawa zbiorowa, Kraków Photo Fringe"
+        },
+        {
+          "year": "2014",
+          "title": "Człowiek",
+          "details": "Wystawa zbiorowa"
+        },
+        {
+          "year": "2013",
+          "title": "Przemyśl to!",
+          "details": "Wystawa zbiorowa"
+        },
+        {
+          "year": "2013",
+          "title": "Młoda fotografia",
+          "details": "Wystawa zbiorowa"
+        },
+        {
+          "year": "2012",
+          "title": "80 lat Tarnowskiego Towarzystwa Fotograficznego",
+          "details": "Wystawa zbiorowa"
         }
       ]
     }
   },
   "contact": {
     "heading": "Kontakt",
-    "description": "Chętnie porozmawiam o Twoim projekcie. Napisz lub zadzwoń — odpowiem w ciągu 24 godzin.",
+    "description": "Chętnie porozmawiam o zdjęciach, wystawach i współpracy.",
     "photo": "the-history-of-the-city",
     "labels": {
       "email": "E-mail",

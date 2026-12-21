@@ -2,6 +2,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { PHOTO_DIR } from './config.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = path.join(ROOT, 'dist')
@@ -42,7 +43,7 @@ await writeFile(
   `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`
 )
 // Oryginały służą tylko do generowania wersji webowych — nie publikujemy ich.
-await rm(path.join(DIST, 'BW'), { recursive: true, force: true })
+await rm(path.join(DIST, PHOTO_DIR), { recursive: true, force: true })
 
 if (siteUrl.includes('example.com')) {
   console.warn('! Ustaw prawdziwą domenę w content.json → site.url przed publikacją')

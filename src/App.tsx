@@ -5,7 +5,7 @@ import About from '@/sections/About/About'
 import Contact from '@/sections/Contact/Contact'
 import NotFound from '@/sections/NotFound/NotFound'
 import PhotoWall from '@/sections/PhotoWall/PhotoWall'
-import { content, photos } from '@/content'
+import { content, photos, portrait } from '@/content'
 import { usePageMeta } from '@/seo/usePageMeta'
 
 const { author, navigation, home, about, contact, notFound } = content
@@ -38,7 +38,7 @@ export default function App() {
           }
         />
         <Route element={<TextPageLayout />}>
-          <Route path="/o-mnie" element={<About about={about} photo={findPhoto(about.photo)} />} />
+          <Route path="/o-mnie" element={<About about={about} photo={portrait} />} />
           <Route
             path="/kontakt"
             element={<Contact author={author} contact={contact} photo={findPhoto(contact.photo)} />}

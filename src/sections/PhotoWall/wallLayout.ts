@@ -56,6 +56,7 @@ export function createWallLayout(wall: HTMLElement) {
     if (!totalWidth) return
 
     columns.forEach((column, index) => {
+      if (!column.height) return // kolumna jeszcze ukryta
       const x = modulo(index * step + offsetX + step, totalWidth) - step
       const speed = parallax ? COLUMN_SPEEDS[index % COLUMN_SPEEDS.length] : 1
       const y = modulo(offsetY * speed, column.height) - column.height
@@ -63,6 +64,7 @@ export function createWallLayout(wall: HTMLElement) {
       const isNearX = x < viewWidth + step
 
       for (const photo of column.photos) {
+        if (!photo.height) continue // jeszcze ukryte — nie pobieraj
         // Zdjęcie, które wyszło górą, wraca na dół kolumny
         const shift = photo.top + photo.height + y <= 0 ? column.height : 0
         if (shift !== photo.shift) {

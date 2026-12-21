@@ -15,7 +15,7 @@ export default function WallPhoto({ photo, isCopy, isPriority }: WallPhotoProps)
   return (
     <figure className={styles.wall__photo} aria-hidden={isCopy || undefined} data-photo>
       <Picture photo={photo} sizes={SIZES} alt={isCopy ? '' : undefined} isPriority={isPriority} />
-      <figcaption className={styles.wall__caption}>{photo.title}</figcaption>
+      {photo.title && <figcaption className={styles.wall__caption}>{photo.title}</figcaption>}
     </figure>
   )
 }

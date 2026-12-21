@@ -11,7 +11,7 @@
 
 ```
 public/
-  BW/                 ← oryginały zdjęć (nie trafiają do dist)
+  portfolio/            ← oryginały zdjęć (nie trafiają do dist)
   photos/             ← wersje webowe, generowane (poza repo)
 scripts/
   images.mjs          ← AVIF/WebP + manifest zdjęć
@@ -29,10 +29,11 @@ src/
 ```
 
 ### Dodawanie zdjęć
-1. Wrzuć plik do `public/BW` (najlepiej min. 2400 px szerokości)
-2. Dopisz go w `content.json` → `home.photos` (`file`, `title`, `alt`); kolejność listy = kolejność na stronie
+1. Wrzuć plik do `public/portfolio` (najlepiej min. 2400 px szerokości)
+2. Dopisz go w `content.json` → `home.photos` (`file`, `alt`, opcjonalnie `title` i `slug`; bez `title` zdjęcie nie ma podpisu); kolejność listy = kolejność na stronie
 3. `npm run images` (uruchamia się też samo przed `dev` i `build`)
-4. `public/BW` jest w `.gitignore`; zdjęcie do publikacji dodaj przez `git add -f "public/BW/nazwa.jpg"`
+4. Portret z „O mnie” ustawia `about.portrait` (plik, kadr, alt); nie trafia do galerii
+5. `public/portfolio` jest w `.gitignore`; zdjęcie do publikacji dodaj przez `git add -f "public/portfolio/nazwa.jpg"`
 
 ### Zasady organizacji
 - Każdy komponent/sekcja to osobny folder z `Component.tsx` i `Component.module.scss`
@@ -107,7 +108,7 @@ interface Foo { data: any }
 - **Zdjęcia na pierwszym planie** — nieklikalne, nigdy nieprzycinane
 
 ### Paleta kolorów
-Czerń, biel i szarości; kolor wnoszą tylko zdjęcia. Tokeny w `src/styles/_variables.scss`.
+Interfejs w czerni, bieli i szarościach; kolor wnoszą tylko zdjęcia. Tokeny w `src/styles/_variables.scss`.
 
 ### Spacing
 - Używaj wyłącznie zmiennych `$space-*` z `_variables.scss`

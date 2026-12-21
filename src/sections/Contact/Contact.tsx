@@ -18,7 +18,7 @@ export default function Contact({ author, contact, photo }: ContactProps) {
       value: author.instagram,
       href: `https://www.instagram.com/${author.instagram.replace('@', '')}/`,
     },
-  ]
+  ].filter(({ value }) => value)
 
   return (
     <section className={styles.contact}>
@@ -36,10 +36,12 @@ export default function Contact({ author, contact, photo }: ContactProps) {
               </dd>
             </div>
           ))}
-          <div className={styles.contact__item}>
-            <dt className={styles.contact__label}>{labels.location}</dt>
-            <dd className={styles.contact__value}>{author.location}</dd>
-          </div>
+          {author.location && (
+            <div className={styles.contact__item}>
+              <dt className={styles.contact__label}>{labels.location}</dt>
+              <dd className={styles.contact__value}>{author.location}</dd>
+            </div>
+          )}
         </dl>
       </div>
       {photo && (

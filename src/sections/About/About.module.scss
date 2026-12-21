@@ -9,7 +9,11 @@
 
   // Zdjęcie w całości: ogranicza je szerokość kolumny albo wysokość ekranu
   &__photo {
+    // Na wąskim ekranie portret zaczyna się pod menu, żeby nie zasłaniało twarzy
+    padding-top: v.$space-24;
+
     @include m.respond-to(lg) {
+      padding-top: 0;
       position: sticky;
       top: 0;
       flex: none;

@@ -7,5 +7,5 @@ dist
 public/photos
 src/assets/data/photos.generated.json
 
-# Zdjęcia robocze zostają lokalnie. Wybrane do publikacji dodaj: git add -f "public/BW/nazwa.jpg"
-public/BW/*
+# Zdjęcia robocze zostają lokalnie. Wybrane do publikacji dodaj: git add -f "public/portfolio/nazwa.jpg"
+public/portfolio/*
