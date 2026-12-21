@@ -1,6 +1,6 @@
 # Przemek Rura — portfolio fotograficzne
 
-Strona [foto.przemekrura.pl](https://foto.przemekrura.pl): galeria zdjęć, notka o autorze i kontakt.
+Strona [foto.przemekrura.pl](http://foto.przemekrura.pl): galeria zdjęć, notka o autorze i kontakt.
 React, TypeScript, Vite i SCSS; podstrony są zapisywane jako gotowy HTML podczas builda.
 
 ## Prawa autorskie
