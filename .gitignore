@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# generowane przez npm run images
+public/photos
+src/assets/data/photos.generated.json
+
+# Zdjęcia robocze zostają lokalnie. Wybrane do publikacji dodaj: git add -f "public/BW/nazwa.jpg"
+public/BW/*
