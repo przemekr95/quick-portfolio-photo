@@ -1,80 +1,72 @@
 // ─── Colors ────────────────────────────────────────────────
-$color-bg-primary:    #0f0f0f;
-$color-bg-secondary:  #1a1a1a;
-$color-bg-card:       #242424;
-$color-bg-overlay:    rgba(0, 0, 0, 0.85);
+$color-bg-primary: #000;
+$color-bg-card: #171717;
 
-$color-text-primary:  #f0ece4;
-$color-text-secondary:#a09a8e;
-$color-text-muted:    #5c5751;
+$color-text-primary: #fff;
+$color-text-secondary: #bdbdbd;
+$color-text-muted: #8c8c8c;
 
-$color-accent:        #e8c97d;
-$color-accent-hover:  #f0d896;
-$color-accent-dim:    rgba(232, 201, 125, 0.15);
+$color-accent: #fff;
 
-$color-border:        rgba(240, 236, 228, 0.08);
-$color-border-strong: rgba(240, 236, 228, 0.2);
+$color-border: rgba(255, 255, 255, 0.14);
 
 // ─── Typography ────────────────────────────────────────────
-$font-serif:    'Playfair Display', Georgia, serif;
-$font-sans:     'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-serif: 'Bodoni Moda Variable', 'Bodoni 72', Georgia, serif;
+$font-sans:
+  'Inter Variable',
+  -apple-system,
+  BlinkMacSystemFont,
+  sans-serif;
 
-$font-size-xs:  0.75rem;   // 12px
-$font-size-sm:  0.875rem;  // 14px
-$font-size-base:1rem;      // 16px
-$font-size-md:  1.125rem;  // 18px
-$font-size-lg:  1.5rem;    // 24px
-$font-size-xl:  2rem;      // 32px
-$font-size-2xl: 2.75rem;   // 44px
-$font-size-3xl: 4rem;      // 64px
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-md: 1.125rem; // 18px
+$font-size-lg: 1.5rem; // 24px
+$font-size-xl: 2rem; // 32px
+$font-size-2xl: 2.75rem; // 44px
+$font-size-3xl: 4rem; // 64px
 
-$font-weight-light:   300;
 $font-weight-regular: 400;
-$font-weight-medium:  500;
-$font-weight-semi:    600;
+$font-weight-medium: 500;
 
-$line-height-tight:  1.2;
+$line-height-tight: 1.2;
 $line-height-normal: 1.6;
-$line-height-loose:  1.8;
 
 // ─── Spacing ───────────────────────────────────────────────
-$space-1:  0.25rem;   // 4px
-$space-2:  0.5rem;    // 8px
-$space-3:  0.75rem;   // 12px
-$space-4:  1rem;      // 16px
-$space-5:  1.25rem;   // 20px
-$space-6:  1.5rem;    // 24px
-$space-8:  2rem;      // 32px
-$space-10: 2.5rem;    // 40px
-$space-12: 3rem;      // 48px
-$space-16: 4rem;      // 64px
-$space-20: 5rem;      // 80px
-$space-24: 6rem;      // 96px
-$space-32: 8rem;      // 128px
+$space-1: 0.25rem; // 4px
+$space-2: 0.5rem; // 8px
+$space-3: 0.75rem; // 12px
+$space-4: 1rem; // 16px
+$space-5: 1.25rem; // 20px
+$space-6: 1.5rem; // 24px
+$space-8: 2rem; // 32px
+$space-10: 2.5rem; // 40px
+$space-12: 3rem; // 48px
+$space-16: 4rem; // 64px
+$space-20: 5rem; // 80px
+$space-24: 6rem; // 96px
+$space-32: 8rem; // 128px
 
 // ─── Layout ────────────────────────────────────────────────
-$container-max:     1200px;
+$container-max: 1200px;
 $container-padding: $space-6;
 
-$header-height:     72px;
+$wall-gap: 5px;
 
 // ─── Breakpoints ───────────────────────────────────────────
-$bp-sm:  576px;
-$bp-md:  768px;
-$bp-lg:  1024px;
-$bp-xl:  1280px;
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
 
 // ─── Animation ─────────────────────────────────────────────
-$transition-fast:   150ms ease;
-$transition-base:   250ms ease;
-$transition-slow:   400ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 400ms ease;
 
 // ─── Border radius ─────────────────────────────────────────
-$radius-sm:  4px;
-$radius-md:  8px;
-$radius-lg:  16px;
+$radius-sm: 4px;
 $radius-full: 9999px;
 
 // ─── Z-index ───────────────────────────────────────────────
-$z-header:  100;
-$z-modal:   200;
+$z-header: 100;

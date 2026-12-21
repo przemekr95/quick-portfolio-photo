@@ -3,13 +3,21 @@
 // ─── Responsive ────────────────────────────────────────────
 @mixin respond-to($bp) {
   @if $bp == sm {
-    @media (min-width: #{v.$bp-sm}) { @content; }
+    @media (min-width: #{v.$bp-sm}) {
+      @content;
+    }
   } @else if $bp == md {
-    @media (min-width: #{v.$bp-md}) { @content; }
+    @media (min-width: #{v.$bp-md}) {
+      @content;
+    }
   } @else if $bp == lg {
-    @media (min-width: #{v.$bp-lg}) { @content; }
+    @media (min-width: #{v.$bp-lg}) {
+      @content;
+    }
   } @else if $bp == xl {
-    @media (min-width: #{v.$bp-xl}) { @content; }
+    @media (min-width: #{v.$bp-xl}) {
+      @content;
+    }
   }
 }
 
@@ -25,42 +33,19 @@
   }
 }
 
-// ─── Flex utils ────────────────────────────────────────────
-@mixin flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 @mixin flex-between {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-// ─── Typography ────────────────────────────────────────────
-@mixin heading-xl {
+@mixin page-heading {
   font-family: v.$font-serif;
-  font-size: v.$font-size-2xl;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
   font-weight: v.$font-weight-regular;
-  line-height: v.$line-height-tight;
+  line-height: 1;
+  letter-spacing: -0.03em;
   color: v.$color-text-primary;
-
-  @include respond-to(lg) {
-    font-size: v.$font-size-3xl;
-  }
-}
-
-@mixin heading-lg {
-  font-family: v.$font-serif;
-  font-size: v.$font-size-xl;
-  font-weight: v.$font-weight-regular;
-  line-height: v.$line-height-tight;
-  color: v.$color-text-primary;
-
-  @include respond-to(lg) {
-    font-size: v.$font-size-2xl;
-  }
 }
 
 @mixin section-heading {
@@ -73,12 +58,6 @@
   @include respond-to(md) {
     font-size: v.$font-size-2xl;
   }
-}
-
-// ─── Focus ring ────────────────────────────────────────────
-@mixin focus-ring {
-  outline: 2px solid v.$color-accent;
-  outline-offset: 3px;
 }
 
 // ─── Visually hidden ───────────────────────────────────────

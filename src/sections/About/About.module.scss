@@ -2,136 +2,115 @@
 @use '@/styles/mixins' as m;
 
 .about {
-  padding-block: v.$space-32;
-
-  &__inner {
-    @include m.container;
+  @include m.respond-to(lg) {
+    display: flex;
+    align-items: flex-start;
   }
 
-  &__header {
-    margin-bottom: v.$space-16;
+  // Zdjęcie w całości: ogranicza je szerokość kolumny albo wysokość ekranu
+  &__photo {
+    // Na wąskim ekranie portret zaczyna się pod menu, żeby nie zasłaniało twarzy
+    padding-top: v.$space-24;
+
+    @include m.respond-to(lg) {
+      padding-top: 0;
+      position: sticky;
+      top: 0;
+      flex: none;
+      width: min(42vw, 100svh * var(--photo-ratio));
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      background-color: v.$color-bg-card;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 v.$space-4 v.$space-20;
+
+    @include m.respond-to(lg) {
+      padding: 0 v.$space-8 v.$space-32 clamp(#{v.$space-12}, 7vw, #{v.$space-32});
+    }
+
+    // Tło pod menu, żeby przewijany tekst na nie nie nachodził
+    &::before {
+      content: '';
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: block;
+      height: v.$space-24;
+      margin-inline: calc(-1 * #{v.$space-4});
+      background: linear-gradient(v.$color-bg-primary 75%, transparent);
+      pointer-events: none;
+
+      @include m.respond-to(lg) {
+        margin-inline: 0 calc(-1 * #{v.$space-8});
+      }
+    }
   }
 
   &__heading {
-    @include m.section-heading;
-  }
-
-  &__line {
-    margin-top: v.$space-4;
-    width: 48px;
-    height: 2px;
-    background-color: v.$color-accent;
-  }
-
-  &__grid {
-    display: grid;
-    gap: v.$space-12;
+    @include m.page-heading;
 
     @include m.respond-to(lg) {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
+      margin-top: v.$space-16;
     }
   }
 
   &__bio {
+    display: grid;
+    gap: v.$space-5;
+    max-width: 38rem;
+    margin-top: v.$space-10;
     font-size: v.$font-size-md;
-    color: v.$color-text-secondary;
-    line-height: v.$line-height-loose;
 
-    @include m.respond-to(lg) {
-      grid-column: 1;
-      grid-row: 1;
+    // Pierwszy akapit działa jak wstęp
+    p:first-child {
+      font-family: v.$font-serif;
+      font-size: v.$font-size-lg;
+      line-height: 1.4;
+      color: v.$color-text-primary;
     }
   }
 
-  &__skills {
-    @include m.respond-to(lg) {
-      grid-column: 1;
-      grid-row: 2;
-    }
+  &__group {
+    max-width: 44rem;
+    margin-top: v.$space-20;
   }
 
-  &__tech {
-    @include m.respond-to(lg) {
-      grid-column: 2;
-      grid-row: 1 / 3;
-    }
-  }
-
-  &__subtitle {
-    font-size: v.$font-size-xs;
-    font-weight: v.$font-weight-medium;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: v.$color-accent;
+  &__subheading {
+    @include m.section-heading;
     margin-bottom: v.$space-6;
   }
 
-  &__skill_list {
-    display: flex;
-    flex-direction: column;
-    gap: v.$space-5;
+  &__record {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: baseline;
+    padding-block: v.$space-4;
+    border-top: 1px solid v.$color-border;
+
+    @include m.respond-to(md) {
+      grid-template-columns: 8rem 1fr;
+    }
   }
 
-  &__skill_item {
-    display: flex;
-    flex-direction: column;
-    gap: v.$space-2;
-  }
-
-  &__skill_meta {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  &__skill_name {
-    font-size: v.$font-size-sm;
+  &__year,
+  &__title {
+    font-family: v.$font-serif;
+    font-size: 1.25rem;
+    font-weight: v.$font-weight-regular;
+    line-height: 1.4;
     color: v.$color-text-primary;
   }
 
-  &__skill_pct {
-    font-size: v.$font-size-xs;
-    color: v.$color-text-muted;
-    font-variant-numeric: tabular-nums;
-  }
-
-  &__skill_bar {
-    height: 2px;
-    background-color: v.$color-border;
-    border-radius: v.$radius-full;
-    overflow: hidden;
-  }
-
-  &__skill_fill {
-    height: 100%;
-    width: var(--skill-level, 0%);
-    background-color: v.$color-accent;
-    border-radius: v.$radius-full;
-    animation: growBar 1s ease forwards;
-    transform-origin: left;
-  }
-
-  &__tech_list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: v.$space-2;
-  }
-
-  &__tech_item {
-    padding: v.$space-1 v.$space-4;
-    border: 1px solid v.$color-border;
-    border-radius: v.$radius-full;
-    font-size: v.$font-size-xs;
+  &__details {
+    margin-top: v.$space-1;
     color: v.$color-text-secondary;
-    transition: border-color v.$transition-fast, color v.$transition-fast;
-
-    &:hover {
-      border-color: v.$color-accent;
-      color: v.$color-accent;
-    }
   }
-}
-
-@keyframes growBar {
-  from { width: 0; }
 }

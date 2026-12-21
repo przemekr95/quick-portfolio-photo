@@ -1,0 +1,103 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.heading {
+  @include m.visually-hidden;
+  // Ten sam font co menu — Inter nie musi się tu pobierać
+  font-family: v.$font-serif;
+}
+
+.wall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  // Opisy alt przed wczytaniem zdjęć — bez pobierania drugiego fontu
+  font-family: v.$font-serif;
+  // Przeciąganie obsługuje skrypt, powiększanie dwoma palcami zostaje w przeglądarce
+  touch-action: pinch-zoom;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline-offset: -4px;
+  }
+
+  &__column {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 78vw;
+    will-change: transform;
+
+    // Położenie startowe, zanim skrypt przejmie ruch
+    @for $i from 2 through 5 {
+      &:nth-child(#{$i}) {
+        transform: translateX(calc((100% + #{v.$wall-gap}) * #{$i - 1}));
+      }
+    }
+
+    @include m.respond-to(sm) {
+      width: 46vw;
+    }
+
+    @include m.respond-to(lg) {
+      width: 32vw;
+    }
+  }
+
+  // Do czasu wczytania pierwszego ekranu (data-ready) reszta zdjęć się nie pobiera
+  @media (scripting: enabled) {
+    &:not([data-ready]) &__column:nth-child(n + 3) {
+      display: none;
+
+      @include m.respond-to(sm) {
+        display: block;
+      }
+    }
+
+    &:not([data-ready]) &__photo:nth-child(n + 6) {
+      @media (max-width: #{v.$bp-sm}), (orientation: landscape) {
+        display: none;
+      }
+    }
+  }
+
+  &__photo {
+    position: relative;
+    padding-bottom: v.$wall-gap;
+
+    img {
+      width: 100%;
+      height: auto;
+      background-color: v.$color-bg-card;
+    }
+  }
+
+  &__caption {
+    position: absolute;
+    inset: auto 0 v.$wall-gap;
+    padding: v.$space-10 v.$space-4 v.$space-3;
+    font-family: v.$font-serif;
+    font-size: v.$font-size-md;
+    color: v.$color-text-primary;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    opacity: 0;
+    transition: opacity v.$transition-slow;
+
+    @media (hover: hover) {
+      .wall__photo:hover & {
+        opacity: 1;
+      }
+    }
+  }
+
+  // Bez JavaScriptu siatka działa jak zwykła przewijana strona
+  @media (scripting: none) {
+    overflow: auto;
+    touch-action: auto;
+  }
+}

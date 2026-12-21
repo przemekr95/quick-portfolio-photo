@@ -1,67 +1,51 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Outlet, Route, Routes } from 'react-router-dom'
 import Header from '@/components/layout/Header/Header'
 import Footer from '@/components/layout/Footer/Footer'
-import Hero from '@/sections/Hero/Hero'
 import About from '@/sections/About/About'
-import Portfolio from '@/sections/Portfolio/Portfolio'
 import Contact from '@/sections/Contact/Contact'
-import content from '@/assets/data/content.json'
-import type { ContentData } from '@/types'
+import NotFound from '@/sections/NotFound/NotFound'
+import PhotoWall from '@/sections/PhotoWall/PhotoWall'
+import { content, photos, portrait } from '@/content'
+import { usePageMeta } from '@/seo/usePageMeta'
 
-const data = content as ContentData
+const { author, navigation, home, about, contact, notFound } = content
+const findPhoto = (slug: string) => photos.find((photo) => photo.slug === slug)
 
-function HomePage() {
+function TextPageLayout() {
   return (
-    <main>
-      <Hero author={data.author} hero={data.hero} />
-      <Portfolio portfolio={data.portfolio} />
-      <About author={data.author} about={data.about} />
-      <Contact author={data.author} contact={data.contact} />
-    </main>
-  )
-}
-
-function PortfolioPage() {
-  return (
-    <main>
-      <div style={{ paddingTop: 'var(--header-height)' }}>
-        <Portfolio portfolio={data.portfolio} />
-      </div>
-    </main>
-  )
-}
-
-function AboutPage() {
-  return (
-    <main>
-      <div style={{ paddingTop: 'var(--header-height)' }}>
-        <About author={data.author} about={data.about} />
-      </div>
-    </main>
-  )
-}
-
-function ContactPage() {
-  return (
-    <main>
-      <div style={{ paddingTop: 'var(--header-height)' }}>
-        <Contact author={data.author} contact={data.contact} />
-      </div>
-    </main>
+    <>
+      <main className="text-page">
+        <Outlet />
+      </main>
+      <Footer author={author} />
+    </>
   )
 }
 
 export default function App() {
+  usePageMeta()
+
   return (
-    <BrowserRouter>
-      <Header authorName={data.author.name} navigation={data.navigation} />
+    <>
+      <Header authorName={author.name} navigation={navigation} />
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/portfolio" element={<PortfolioPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
+        <Route
+          path="/"
+          element={
+            <main>
+              <PhotoWall home={home} photos={photos} />
+            </main>
+          }
+        />
+        <Route element={<TextPageLayout />}>
+          <Route path="/o-mnie" element={<About about={about} photo={portrait} />} />
+          <Route
+            path="/kontakt"
+            element={<Contact author={author} contact={contact} photo={findPhoto(contact.photo)} />}
+          />
+          <Route path="*" element={<NotFound notFound={notFound} />} />
+        </Route>
       </Routes>
-      <Footer author={data.author} />
-    </BrowserRouter>
+    </>
   )
 }

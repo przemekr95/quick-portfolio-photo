@@ -1,43 +1,54 @@
-import type { Author, ContactSection as ContactData } from '@/types'
+import Picture from '@/components/ui/Picture/Picture'
+import type { Author, ContactSection, Photo } from '@/types'
 import styles from './Contact.module.scss'
 
 interface ContactProps {
   author: Author
-  contact: ContactData
+  contact: ContactSection
+  photo?: Photo
 }
 
-export default function Contact({ author, contact }: ContactProps) {
-  const fields = [
-    { label: 'E-mail', value: author.email, href: `mailto:${author.email}` },
-    { label: 'Telefon', value: author.phone, href: `tel:${author.phone}` },
-    { label: 'Instagram', value: author.instagram, href: '#' },
-    { label: 'Lokalizacja', value: author.location, href: null },
-  ]
+export default function Contact({ author, contact, photo }: ContactProps) {
+  const { labels } = contact
+  const links = [
+    { label: labels.email, value: author.email, href: `mailto:${author.email}` },
+    { label: labels.phone, value: author.phone, href: `tel:${author.phone.replace(/\s/g, '')}` },
+    {
+      label: labels.instagram,
+      value: author.instagram,
+      href: `https://www.instagram.com/${author.instagram.replace('@', '')}/`,
+    },
+  ].filter(({ value }) => value)
 
   return (
-    <section className={styles.contact} id="contact">
-      <div className={styles.contact__inner}>
-        <header className={styles.contact__header}>
-          <h2 className={styles.contact__heading}>{contact.heading}</h2>
-          <div className={styles.contact__line} aria-hidden="true" />
-          <p className={styles.contact__description}>{contact.description}</p>
-        </header>
-
-        <ul className={styles.contact__list}>
-          {fields.map(({ label, value, href }) => (
-            <li key={label} className={styles.contact__item}>
-              <span className={styles.contact__label}>{label}</span>
-              {href ? (
-                <a href={href} className={styles.contact__value}>
+    <section className={styles.contact}>
+      <div className={styles.contact__content}>
+        <h1 className={styles.contact__heading}>{contact.heading}</h1>
+        <p className={styles.contact__description}>{contact.description}</p>
+        <dl>
+          {links.map(({ label, value, href }) => (
+            <div key={label} className={styles.contact__item}>
+              <dt className={styles.contact__label}>{label}</dt>
+              <dd>
+                <a href={href} className={styles.contact__link}>
                   {value}
                 </a>
-              ) : (
-                <span className={styles.contact__value}>{value}</span>
-              )}
-            </li>
+              </dd>
+            </div>
           ))}
-        </ul>
+          {author.location && (
+            <div className={styles.contact__item}>
+              <dt className={styles.contact__label}>{labels.location}</dt>
+              <dd className={styles.contact__value}>{author.location}</dd>
+            </div>
+          )}
+        </dl>
       </div>
+      {photo && (
+        <figure className={styles.contact__photo}>
+          <Picture photo={photo} sizes="(min-width: 1024px) 56vw, 100vw" isPriority />
+        </figure>
+      )}
     </section>
   )
 }

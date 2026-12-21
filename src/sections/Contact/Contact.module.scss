@@ -2,74 +2,76 @@
 @use '@/styles/mixins' as m;
 
 .contact {
-  padding-block: v.$space-32;
+  display: flex;
+  flex-direction: column;
 
-  &__inner {
-    @include m.container;
-    max-width: 720px;
+  // Na telefonie zdjęcie jest pierwsze, jak w „O mnie”
+  @include m.respond-to(lg) {
+    display: grid;
+    grid-template-columns: 1fr 56vw;
+    align-items: end;
+    min-height: 100svh;
   }
 
-  &__header {
-    margin-bottom: v.$space-16;
+  &__photo {
+    order: -1;
+
+    @include m.respond-to(lg) {
+      order: 0;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      background-color: v.$color-bg-card;
+    }
+  }
+
+  &__content {
+    min-width: 0;
+    padding: v.$space-16 v.$space-4 v.$space-20;
+
+    @include m.respond-to(lg) {
+      padding: v.$space-32 v.$space-12 v.$space-8 v.$space-8;
+    }
   }
 
   &__heading {
-    @include m.section-heading;
-  }
-
-  &__line {
-    margin-top: v.$space-4;
-    margin-bottom: v.$space-6;
-    width: 48px;
-    height: 2px;
-    background-color: v.$color-accent;
+    @include m.page-heading;
   }
 
   &__description {
+    max-width: 30rem;
+    margin-block: v.$space-8 v.$space-12;
     font-size: v.$font-size-md;
-    color: v.$color-text-secondary;
-    line-height: v.$line-height-loose;
-  }
-
-  &__list {
-    display: flex;
-    flex-direction: column;
   }
 
   &__item {
-    display: flex;
-    align-items: baseline;
-    gap: v.$space-6;
-    padding-block: v.$space-5;
-    border-bottom: 1px solid v.$color-border;
-
-    &:first-child {
-      border-top: 1px solid v.$color-border;
-    }
+    padding-block: v.$space-4;
+    border-top: 1px solid v.$color-border;
   }
 
   &__label {
-    font-size: v.$font-size-xs;
-    font-weight: v.$font-weight-medium;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: v.$font-size-sm;
     color: v.$color-text-muted;
-    min-width: 80px;
   }
 
+  &__link,
   &__value {
-    font-size: v.$font-size-md;
+    font-family: v.$font-serif;
+    font-size: v.$font-size-lg;
+    line-height: 1.4;
     color: v.$color-text-primary;
-    transition: color v.$transition-fast;
+    overflow-wrap: anywhere;
+  }
 
-    a:hover & {
-      color: v.$color-accent;
-    }
+  &__link {
+    text-decoration: underline transparent 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color v.$transition-base;
 
-    &[href] {
-      &:hover {
-        color: v.$color-accent;
-      }
+    &:hover {
+      text-decoration-color: currentcolor;
     }
   }
 }
