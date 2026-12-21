@@ -1,0 +1,18 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.not-found {
+  @include m.container;
+  padding-block: v.$space-32;
+
+  &__heading {
+    @include m.section-heading;
+    margin-bottom: v.$space-6;
+  }
+
+  &__link {
+    color: v.$color-text-primary;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}

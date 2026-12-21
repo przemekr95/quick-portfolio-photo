@@ -1,114 +1,170 @@
 {
+  "site": {
+    "url": "https://example.com",
+    "name": "Jan Kowalski"
+  },
   "author": {
     "name": "Jan Kowalski",
     "tagline": "Fotograf & Wizualista",
-    "bio": "Jestem fotografem z pasją do uchwycenia ulotnych chwil. Od ponad dziesięciu lat dokumentuję piękno codzienności — od portretów po pejzaże. Moja praca to dialog między światłem a cieniem, między tym, co widoczne, a tym, co ukryte.",
     "location": "Warszawa, Polska",
     "email": "jan@kowalski.photo",
     "phone": "+48 600 123 456",
     "instagram": "@jan.kowalski.photo"
   },
   "navigation": [
-    { "label": "Start", "path": "/" },
-    { "label": "O mnie", "path": "/about" },
-    { "label": "Portfolio", "path": "/portfolio" },
-    { "label": "Kontakt", "path": "/contact" }
+    {
+      "label": "Strona główna",
+      "path": "/"
+    },
+    {
+      "label": "O mnie",
+      "path": "/o-mnie/"
+    },
+    {
+      "label": "Kontakt",
+      "path": "/kontakt/"
+    }
   ],
-  "hero": {
-    "greeting": "Witaj, jestem",
-    "cta": "Zobacz portfolio"
-  },
-  "about": {
-    "heading": "O mnie",
-    "description": "Fotografuję od 2013 roku. Specjalizuję się w fotografii portretowej, krajobrazowej oraz dokumentalnej. Każde zlecenie traktuję jako nową historię do opowiedzenia — z dbałością o detal, kompozycję i emocje. Wierzę, że najlepsze zdjęcia powstają wtedy, gdy fotograf i fotografowany są w pełnym kontakcie.",
-    "skills": [
-      { "name": "Fotografia portretowa", "level": 95 },
-      { "name": "Fotografia krajobrazowa", "level": 88 },
-      { "name": "Post-processing", "level": 90 },
-      { "name": "Fotografia ślubna", "level": 82 },
-      { "name": "Fotografia produktowa", "level": 75 }
-    ],
-    "technologies": [
-      "Adobe Lightroom",
-      "Adobe Photoshop",
-      "Capture One",
-      "DaVinci Resolve",
-      "Sony A7 IV",
-      "Canon EOS R5"
-    ]
-  },
-  "portfolio": {
-    "heading": "Portfolio",
-    "description": "Wybrane prace z ostatnich lat. Kliknij zdjęcie, aby zobaczyć je w pełnym rozmiarze.",
-    "items": [
+  "pages": [
+    {
+      "path": "/",
+      "title": "Jan Kowalski — fotografia czarno-biała",
+      "description": "Jan Kowalski: czarno-biała fotografia dokumentalna, uliczna i portretowa. Zobacz wybrane zdjęcia."
+    },
+    {
+      "path": "/o-mnie/",
+      "title": "O mnie — Jan Kowalski, fotograf",
+      "description": "Jan Kowalski, fotograf: notka biograficzna, osiągnięcia i wystawy."
+    },
+    {
+      "path": "/kontakt/",
+      "title": "Kontakt — Jan Kowalski, fotograf",
+      "description": "Skontaktuj się w sprawie zdjęć lub współpracy. Jan Kowalski, fotograf, Warszawa, Polska."
+    },
+    {
+      "path": "/404/",
+      "title": "Nie znaleziono strony — Jan Kowalski",
+      "description": "Ta strona nie istnieje.",
+      "noindex": true
+    }
+  ],
+  "home": {
+    "heading": "Jan Kowalski — fotografia czarno-biała",
+    "wallLabel": "Galeria zdjęć. Przesuwaj, przeciągając, przewijając lub strzałkami.",
+    "photos": [
       {
-        "id": "photo-01",
-        "src": "/images/photo-01.svg",
-        "alt": "Portret kobiety w miękkim świetle",
-        "title": "Miękkie światło",
-        "description": "Portret studyjny wykonany przy naturalnym świetle okiennym. Minimalistyczna kompozycja podkreśla rysy twarzy.",
-        "category": "Portret"
+        "file": "Rain is falling.jpg",
+        "title": "Rain is falling",
+        "alt": "Mężczyzna z parasolem idzie brukowaną ulicą obok zrujnowanej ceglanej ściany"
       },
       {
-        "id": "photo-02",
-        "src": "/images/photo-02.svg",
-        "alt": "Górski krajobraz o świcie",
-        "title": "Świt w Tatrach",
-        "description": "Tatry o świcie — moment, kiedy pierwsze promienie słońca przecinają mgłę w dolinie.",
-        "category": "Krajobraz"
+        "file": "Her story.jpg",
+        "title": "Her story",
+        "alt": "Nagie plecy z blizną wzdłuż kręgosłupa, dłoń obejmuje bok"
       },
       {
-        "id": "photo-03",
-        "src": "/images/photo-03.svg",
-        "alt": "Ulica nocną porą",
-        "title": "Nocna ulica",
-        "description": "Mokry bruk odbijający światła neonów. Warszawa o trzeciej w nocy.",
-        "category": "Urbanistyka"
+        "file": "The history of the city.jpg",
+        "title": "The history of the city",
+        "alt": "Statek przy nabrzeżu i łodzie na rzece, w tle zabudowa portowego miasta pod ciężkimi chmurami"
       },
       {
-        "id": "photo-04",
-        "src": "/images/photo-04.svg",
-        "alt": "Ślubna sesja plenerowa",
-        "title": "Razem",
-        "description": "Sesja ślubna w plenerze. Wieczorne złote światło i naturalne emocje.",
-        "category": "Ślubna"
+        "file": "Generate opportunities.jpg",
+        "title": "Generate opportunities",
+        "alt": "Piłkarz wykonuje rzut rożny, widok z trybun ponad głowami kibiców"
       },
       {
-        "id": "photo-05",
-        "src": "/images/photo-05.svg",
-        "alt": "Las we mgle",
-        "title": "Mglisty las",
-        "description": "Poranny las pokryty mgłą. Cisza i tajemnica zamknięte w jednym kadrze.",
-        "category": "Krajobraz"
+        "file": "Behind bars.jpg",
+        "title": "Behind bars",
+        "alt": "Puste ozdobne ramy na ścianie widziane przez pionowe pręty balustrady"
       },
       {
-        "id": "photo-06",
-        "src": "/images/photo-06.svg",
-        "alt": "Portret mężczyzny w kontrze",
-        "title": "Kontrast",
-        "description": "Silna kontra podkreśla sylwetkę. Minimalistyczny portret w czerni i bieli.",
-        "category": "Portret"
+        "file": "Silent spectator.jpg",
+        "title": "Silent spectator",
+        "alt": "Ksiądz unosi monstrancję przed tłumem, z balkonu kamienicy przygląda się samotna postać"
       },
       {
-        "id": "photo-07",
-        "src": "/images/photo-07.svg",
-        "alt": "Morze o zachodzie słońca",
-        "title": "Złota godzina",
-        "description": "Bałtyk podczas golden hour. Spokój wody kontrastuje z intensywnością nieba.",
-        "category": "Krajobraz"
+        "file": "My beloved enemy.jpg",
+        "title": "My beloved enemy",
+        "alt": "Kobieta w ciemnym wnętrzu patrzy na swoje odbicie w lustrze pod lampami"
       },
       {
-        "id": "photo-08",
-        "src": "/images/photo-08.svg",
-        "alt": "Stara kamienica",
-        "title": "Architektura pamięci",
-        "description": "Zabytkowa kamienica na Starym Mieście. Faktura czasu na murach.",
-        "category": "Architektura"
+        "file": "In pursuit of losses.jpg",
+        "title": "In pursuit of losses",
+        "alt": "Ludzie na szerokiej plaży, jedna osoba przeszukuje piasek wykrywaczem metalu"
+      },
+      {
+        "file": "Unbreakable.jpg",
+        "title": "Unbreakable",
+        "alt": "Kobieta odwrócona plecami trzyma dłonie splecione na głowie"
+      },
+      {
+        "file": "In search of lost time.jpg",
+        "title": "In search of lost time",
+        "alt": "Zwiedzający przy podświetlonym stole w sali muzeum, za nimi duża mapa"
       }
     ]
   },
+  "about": {
+    "heading": "O mnie",
+    "photo": "my-beloved-enemy",
+    "bio": [
+      "Jestem fotografem z pasją do uchwycenia ulotnych chwil. Od ponad dziesięciu lat dokumentuję piękno codzienności — od portretów po pejzaże. Moja praca to dialog między światłem a cieniem, między tym, co widoczne, a tym, co ukryte.",
+      "Fotografuję od 2013 roku. Specjalizuję się w fotografii portretowej, krajobrazowej oraz dokumentalnej. Każde zlecenie traktuję jako nową historię do opowiedzenia — z dbałością o detal, kompozycję i emocje. Wierzę, że najlepsze zdjęcia powstają wtedy, gdy fotograf i fotografowany są w pełnym kontakcie."
+    ],
+    "achievements": {
+      "heading": "Osiągnięcia",
+      "items": [
+        {
+          "year": "20XX",
+          "title": "Nazwa nagrody lub wyróżnienia",
+          "details": "Konkurs, kategoria lub organizator"
+        },
+        {
+          "year": "20XX",
+          "title": "Nazwa nagrody lub wyróżnienia",
+          "details": "Konkurs, kategoria lub organizator"
+        },
+        {
+          "year": "20XX",
+          "title": "Nazwa nagrody lub wyróżnienia",
+          "details": "Konkurs, kategoria lub organizator"
+        }
+      ]
+    },
+    "exhibitions": {
+      "heading": "Wystawy",
+      "items": [
+        {
+          "year": "20XX",
+          "title": "Tytuł wystawy",
+          "details": "Indywidualna lub zbiorowa, galeria, miasto"
+        },
+        {
+          "year": "20XX",
+          "title": "Tytuł wystawy",
+          "details": "Indywidualna lub zbiorowa, galeria, miasto"
+        },
+        {
+          "year": "20XX",
+          "title": "Tytuł wystawy",
+          "details": "Indywidualna lub zbiorowa, galeria, miasto"
+        }
+      ]
+    }
+  },
   "contact": {
     "heading": "Kontakt",
-    "description": "Chętnie porozmawiam o Twoim projekcie. Napisz lub zadzwoń — odpowiem w ciągu 24 godzin."
+    "description": "Chętnie porozmawiam o Twoim projekcie. Napisz lub zadzwoń — odpowiem w ciągu 24 godzin.",
+    "photo": "the-history-of-the-city",
+    "labels": {
+      "email": "E-mail",
+      "phone": "Telefon",
+      "instagram": "Instagram",
+      "location": "Lokalizacja"
+    }
+  },
+  "notFound": {
+    "heading": "Nie ma takiej strony",
+    "link": "Wróć do zdjęć"
   }
 }

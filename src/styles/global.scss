@@ -1,20 +1,6 @@
 @use 'variables' as v;
 @use 'reset';
 
-:root {
-  --color-bg-primary:    #{v.$color-bg-primary};
-  --color-bg-secondary:  #{v.$color-bg-secondary};
-  --color-bg-card:       #{v.$color-bg-card};
-  --color-text-primary:  #{v.$color-text-primary};
-  --color-text-secondary:#{v.$color-text-secondary};
-  --color-accent:        #{v.$color-accent};
-  --header-height:       #{v.$header-height};
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   font-family: v.$font-sans;
   font-size: v.$font-size-base;
@@ -29,6 +15,10 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+}
+
+.text-page {
+  flex: 1;
 }
 
 ::selection {

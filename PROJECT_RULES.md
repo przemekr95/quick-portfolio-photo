@@ -10,43 +10,35 @@
 ### Struktura katalogów
 
 ```
-src/
-  assets/
-    images/           ← lokalne zasoby graficzne (SVG, WEBP)
-    data/
-      content.json    ← JEDYNE źródło danych i tekstów
-  components/
-    ui/               ← generyczne komponenty wielokrotnego użytku
-      Button/
-      LazyImage/
-      Modal/
-    layout/           ← komponenty struktury strony
-      Header/
-      Footer/
-  sections/           ← sekcje strony, nie są reużywalne poza kontekstem
-    Hero/
-    About/
-    Portfolio/
-    Contact/
-  styles/             ← globalne style, zmienne, mixins
-    _variables.scss
-    _mixins.scss
-    _reset.scss
-    global.scss
-  types/
-    index.ts          ← wszystkie interfejsy TypeScript
-  App.tsx             ← routing + szkielet strony
-  main.tsx            ← entry point
 public/
-  images/             ← publiczne obrazy dostępne przez /images/...
-  favicon.svg
+  BW/                 ← oryginały zdjęć (nie trafiają do dist)
+  photos/             ← wersje webowe, generowane (poza repo)
+scripts/
+  images.mjs          ← AVIF/WebP + manifest zdjęć
+  prerender.mjs       ← statyczny HTML, sitemap.xml, robots.txt
+src/
+  assets/data/
+    content.json      ← JEDYNE źródło danych i tekstów
+  components/layout/  ← Header, Footer
+  sections/           ← PhotoWall (strona główna), About, Contact, NotFound
+  seo/                ← dane <head> i dane strukturalne
+  styles/             ← zmienne, mixiny, reset, style globalne
+  types/index.ts      ← interfejsy TypeScript
+  content.ts          ← typowany dostęp do treści i zdjęć
+  entry-server.tsx    ← render do HTML podczas builda
 ```
+
+### Dodawanie zdjęć
+1. Wrzuć plik do `public/BW` (najlepiej min. 2400 px szerokości)
+2. Dopisz go w `content.json` → `home.photos` (`file`, `title`, `alt`); kolejność listy = kolejność na stronie
+3. `npm run images` (uruchamia się też samo przed `dev` i `build`)
+4. `public/BW` jest w `.gitignore`; zdjęcie do publikacji dodaj przez `git add -f "public/BW/nazwa.jpg"`
 
 ### Zasady organizacji
 - Każdy komponent/sekcja to osobny folder z `Component.tsx` i `Component.module.scss`
 - Eksportuj komponenty jako `export default`
 - Nie twórz plików `index.ts` do re-eksportu (zbędna pośrednia warstwa)
-- `components/ui/` — komponenty bez wiedzy o danych biznesowych
+- `components/ui/` — generyczne komponenty bez wiedzy o danych (gdy będą potrzebne)
 - `sections/` — komponenty z dostępem do danych z `content.json`
 
 ---
@@ -59,26 +51,11 @@ public/
 Jedynym wyjątkiem są: aria-labels, atrybuty `alt` jako prop (wartość pochodzi z JSON), komunikaty błędów technicznych.
 
 ### Struktura `content.json`
-```json
-{
-  "author": { ... },        // dane autora
-  "navigation": [ ... ],   // linki nawigacji
-  "hero": { ... },          // teksty sekcji Hero
-  "about": { ... },         // teksty + dane sekcji About
-  "portfolio": { ... },     // heading + items galerii
-  "contact": { ... }        // heading + description
-}
-```
+`site` (domena, nazwa), `author`, `navigation`, `pages` (tytuły i opisy SEO), `home`, `about`, `contact`, `notFound`.
 
 ### Jak używać
 ```tsx
-// App.tsx importuje content.json i castuje do ContentData
-import content from '@/assets/data/content.json'
-import type { ContentData } from '@/types'
-const data = content as ContentData
-
-// Propsy sekcji zawsze przyjmują typowane podstruktury
-<Hero author={data.author} hero={data.hero} />
+import { content, photos } from '@/content'
 ```
 
 ### Dodawanie nowych tekstów
@@ -126,18 +103,11 @@ interface Foo { data: any }
 ### Filozofia
 - **Minimalizm** — każdy element musi mieć powód istnienia
 - **Whitespace** — oddychanie jest ważniejsze niż gęstość treści
-- **Typografia** — 2 fonty: `Inter` (sans) + `Playfair Display` (serif)
+- **Typografia** — 2 fonty z własnego serwera: `Bodoni Moda` (nagłówki, menu) + `Inter` (tekst)
+- **Zdjęcia na pierwszym planie** — nieklikalne, nigdy nieprzycinane
 
-### Paleta kolorów (dark theme)
-| Token | Wartość | Użycie |
-|-------|---------|--------|
-| `$color-bg-primary` | `#0f0f0f` | tło główne |
-| `$color-bg-secondary` | `#1a1a1a` | tło alternatywne (sekcje) |
-| `$color-bg-card` | `#242424` | karty, elementy |
-| `$color-text-primary` | `#f0ece4` | nagłówki, ważny tekst |
-| `$color-text-secondary` | `#a09a8e` | tekst podstawowy |
-| `$color-text-muted` | `#5c5751` | etykiety, meta |
-| `$color-accent` | `#e8c97d` | akcent złoty |
+### Paleta kolorów
+Czerń, biel i szarości; kolor wnoszą tylko zdjęcia. Tokeny w `src/styles/_variables.scss`.
 
 ### Spacing
 - Używaj wyłącznie zmiennych `$space-*` z `_variables.scss`
@@ -145,9 +115,8 @@ interface Foo { data: any }
 - Kontenery: `padding-inline: $space-6` (24px)
 
 ### Animacje
-- Czas: fast `150ms`, base `250ms`, slow `400ms`
-- Hover na obrazach: `transform: scale(1.04)`
-- Wejścia sekcji: `fadeSlideUp` (opacity + translateY)
+- Czas: base `250ms`, slow `400ms`
+- Respektuj `prefers-reduced-motion`
 - CSS transitions — żadnych zewnętrznych bibliotek animacji
 
 ---
@@ -162,18 +131,18 @@ interface Foo { data: any }
 
 ---
 
-## 6. Routing
+## 6. Routing i SEO
 
 ```
-/           → HomePage   (Hero + Portfolio + About + Contact)
-/portfolio  → PortfolioPage
-/about      → AboutPage
-/contact    → ContactPage
+/          → strona główna (PhotoWall)
+/o-mnie/   → About
+/kontakt/  → Contact
+*          → NotFound (noindex, 404.html)
 ```
 
-- Używaj `NavLink` w nawigacji (klasa `--active` dla aktywnego linka)
-- `end` prop dla trasy `/` (żeby nie była zawsze aktywna)
-- Strona podstrony: dodaj `padding-top: var(--header-height)` do wrappera `<main>`
+- Nowa podstrona: trasa w `App.tsx` + wpis w `content.json` → `pages` (przed 404, który zostaje ostatni)
+- Każda strona ma jeden `<h1>`, własny tytuł i opis
+- Przed publikacją ustaw domenę w `content.json` → `site.url`
 
 ---
 
